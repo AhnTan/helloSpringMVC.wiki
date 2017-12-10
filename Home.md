@@ -135,7 +135,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 1. createoffer.jsp
 <sf:form method ="post" action="${pageContext.request.contextPath}/docreate" modelAttribute="offer">
 2. offercreated.jsp
- '<a href="#" onClick='history.go(-2); return false; '> 홈화면으로 돌아가기</a>'
+ '<a href="#"　onClick='history.go(-2); return false; '> 홈화면으로 돌아가기</a>'
 
 
 ### (Controller)	

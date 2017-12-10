@@ -10,13 +10,13 @@ spring-> appServlet안의 security-context에서 데이터베이스 안에 있�
 
 security 를 통해서 / 경로를 login 을 통해서 접속한다.
 
-### 컨트롤러->서비스
+# 컨트롤러->서비스
 컨트롤러안의 offerController.java를 통하여 각 뷰.jsp에게 값을 전해준다.
 각 컨트롤러기능을 하는 코드는 OfferService.java를 통하여 값들을 받는것인데 서비스 또한 OfferDao.java를 통하여 데이터베이스에 접근하여 해당되는 값들을 가져 오는 것이다.
 
 
 ## - 학기별 이수 조회 
-# (Controller)
+### (Controller)
 @RequestMapping("/check")
 	public String showOffers2(Model model) {
 		
@@ -41,7 +41,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 
 
 
-#(Service)
+### (Service)
 // 년도 + 학기 정보
 	public List<Offer> getYear() {
 		
@@ -57,7 +57,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 	
 
 
-#(OfferDAO) - 위 쿼리문을 통해 년도와,학기, 학점을 더한 값을 찾아냄
+### (OfferDAO) - 위 쿼리문을 통해 년도와,학기, 학점을 더한 값을 찾아냄
 // 년도와 학기를 구분하여 가져옴
 		public List<Offer> getyears(){
 			String sqlStatement = "select year, term, sum(grade) from offers group by year, term" ;
@@ -93,7 +93,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 
 
 ## - 이수구분별 조회
-# (Controller)
+### (Controller)
 	@RequestMapping("/check2")
 	public String showOffers3(Model model) {
 		List<Offer> offers = offerService.getDetails();
@@ -101,7 +101,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 		
 		return "check2";
 	}
-# (Service)
+### (Service)
 //학점내역
 	public List<Offer> getDetails() {
 		
@@ -109,13 +109,13 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 	}
 	
 
-# (offerDAO) -  Group by로 묶어서 중복값을 제거해주면서 합계를 구해주었다.
+### (offerDAO) -  Group by로 묶어서 중복값을 제거해주면서 합계를 구해주었다.
 // 이수내용과 각 이수총점들
 		public List<Offer> getDetail(){
 			String sqlStatement = "select division, sum(grade) from offers group by division";
 			
 			
-# (view) - 이수 총학점을 구하기 위해서 view에서 전에 전달 받은 이수별 총학점들을 for문을 통하여 더하여 출력하게 해주었다.	
+### (view) - 이수 총학점을 구하기 위해서 view에서 전에 전달 받은 이수별 총학점들을 for문을 통하여 더하여 출력하게 해주었다.	
 <c:forEach var="offers" items="${offers}"> 
 <!-- c:set은 총 합을 구하기 위해서 선언해준 sum변수 -->
 	<th><c:out value="${offers.grade}"></c:out> <c:set var= "sum" value="${sum + offers.grade}"/> </th>
@@ -125,7 +125,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 		
 
 ## - 수강 신청하기
-# (view -> Controller)
+### (view -> Controller)
 뷰 form에서 입력받은 값들을 /docreate에 해당되는 컨트롤러 쪽으로 보내주어 vailid로 잘못 입력된 값이 있는체 없는지 체크해주어 
 다음 뷰로 넘어 갈지 다시 입력을 받아야할지 먼저 체크를 해준다.
 입력된 값들이 문제가 없다면 다음 뷰(offercreated.jsp)가 나오게 되고 홈 화면으로 다시 돌아갈 수 있는 링크를 달아주었다.
@@ -135,7 +135,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 <a href="#" onClick="history.go(-2); return false; "> 홈화면으로 돌아가기</a>
 
 
-# (Controller)	
+### (Controller)	
 @RequestMapping("/docreate")
 	public String createOffer(Model model, @Valid Offer offer, BindingResult result) {
 		
@@ -155,7 +155,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 		return "offercreated";
 	}
 
-# (Service)
+### (Service)
 // 데이터 추가 시키는 부분
 	public void insert(Offer offer) {
 		offerDao.insert(offer);
@@ -163,7 +163,7 @@ security 를 통해서 / 경로를 login 을 통해서 접속한다.
 	}
 	
 
-# (OfferDAO) - 쿼리 문에 ?형태로 주어 form에서 입력받은 값들을 ?에 맞춰서 데이터베이스에 넣게 하였다.
+### (OfferDAO) - 쿼리 문에 ?형태로 주어 form에서 입력받은 값들을 ?에 맞춰서 데이터베이스에 넣게 하였다.
 	
 String sqlStatement = "insert into offers (year, term, subject, code, division, grade) values (?, ?, ?, ?, ?, ?)";
 						
@@ -172,7 +172,7 @@ return (jdbcTemplate.update(sqlStatement, new Object[]{year, term, subject, code
 
 
 ## - 수강 신청 조회
-# (Controller)	
+### (Controller)	
 	@RequestMapping("/future")
 	public String futureOffer(Model model) {
 		
@@ -181,14 +181,14 @@ return (jdbcTemplate.update(sqlStatement, new Object[]{year, term, subject, code
 		
 		return "future";
 	}
-# (Service)
+### (Service)
 	// 2018년도 1학기 정보를 가져오는 부분
 	public List<Offer> getFuture() {
 			
 		return offerDao.getFutures();
 	}
 	
-# (OfferDAO) - 2018년도 1학기 수강을 신청만 받는 가정하에 쿼리문을 준 것이다.
+### (OfferDAO) - 2018년도 1학기 수강을 신청만 받는 가정하에 쿼리문을 준 것이다.
 	String sqlStatement = "select * from offers where year=? and term=?";
 			
 			return jdbcTemplate.query(sqlStatement, new Object[] {2018, 1},

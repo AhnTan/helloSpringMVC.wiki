@@ -10,11 +10,14 @@ spring-> appServlet안의 security-context에서 데이터베이스 안에 있�
 
 security 를 통해서 / 경로를 login 을 통해서 접속한다.
 
-# 컨트롤러->서비스
+
+
+## 컨트롤러->서비스
 컨트롤러안의 offerController.java를 통하여 각 뷰.jsp에게 값을 전해준다.
 각 컨트롤러기능을 하는 코드는 OfferService.java를 통하여 값들을 받는것인데 서비스 또한 OfferDao.java를 통하여 데이터베이스에 접근하여 해당되는 값들을 가져 오는 것이다.
 
 
+# 전체
 ## - 학기별 이수 조회 
 ### (Controller)
 @RequestMapping("/check")
